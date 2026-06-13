@@ -378,6 +378,7 @@ export default function TaxEstimator() {
 
     // Save to backend
     try {
+      const totalPaidLocal = newQuarters.reduce((s, q) => s + (q.totalPaid || 0), 0);
       await api("/api/taxes/save", {
         method: "POST",
         body: JSON.stringify({
@@ -389,7 +390,7 @@ export default function TaxEstimator() {
           totalDeductions: deductions,
           taxableIncome: taxable,
           estimatedTax: annualTax,
-          paidAmount: totalPaid,
+          paidAmount: totalPaidLocal,
         }),
       });
     } catch (err) {

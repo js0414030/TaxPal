@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { logo } from '../assets/assets';
+import { api } from '../utils/api';
 
 export default function SignUp() {
   const navigate = useNavigate();
@@ -49,9 +50,8 @@ export default function SignUp() {
 
     if (Object.keys(newErrors).length === 0) {
       try {
-        const response = await fetch('http://localhost:5000/api/auth/register', {
+        const response = await api('/api/auth/register', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(formData),
         });
 

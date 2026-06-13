@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { logo } from '../assets/assets';
+import { api } from '../utils/api';
 
 export default function Login() {
   const navigate = useNavigate();
@@ -29,9 +30,8 @@ export default function Login() {
 
     if (Object.keys(newErrors).length === 0) {
       try {
-        const response = await fetch("http://localhost:5000/api/auth/login", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
+        const response = await api('/api/auth/login', {
+          method: 'POST',
           body: JSON.stringify(formData),
         });
 
@@ -42,7 +42,7 @@ export default function Login() {
           localStorage.setItem('user', JSON.stringify(data.user));
           navigate('/dashboard');
         } else {
-          alert("Login Failed: " + data.message);
+          alert('Login Failed: ' + data.message);
         }
       } catch (error) {
         console.error("Error:", error);
